@@ -29,7 +29,6 @@ class TemporalFusionTransformer(nn.Module):
         self.lstm = nn.LSTM(hidden_size, hidden_size, batch_first=True)
         self.grn = GatedResidualNetwork(hidden_size, hidden_size, hidden_size)
         self.head = nn.Linear(hidden_size, output_size)
-        self.sigmoid = nn.Sigmoid()
 
     def forward(self, x):
         # x shape: (batch, seq_len, features)
@@ -39,6 +38,6 @@ class TemporalFusionTransformer(nn.Module):
         # Taking the last time step for classification
         x = x[:, -1, :] 
         x = self.head(x)
-        return self.sigmoid(x)
+        return x # Return logits for BCEWithLogitsLoss
 
 # Baselines will be implemented using sklearn/xgboost in the main script or a separate class
